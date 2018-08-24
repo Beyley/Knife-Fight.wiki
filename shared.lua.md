@@ -102,3 +102,67 @@ end
 
 ) Currently filled with debug stuff but it saves stuff like kills (not working), and deaths (planned), and steamID
 
+(
+
+function tables_exist()
+
+ 
+	if (sql.TableExists("player_info")) then
+
+		Msg("The table already exists!")
+
+	else
+
+
+		if (!sql.TableExists("player_info")) then
+
+			query = "CREATE TABLE player_info ( unique_id varchar(255), kills int, deaths int )"
+
+			result = sql.Query(query)
+
+			if (sql.TableExists("player_info")) then
+
+				Msg("Success ! table 1 created \n")
+
+			else
+
+				Msg("Somthing went wrong with the player_info query ! \n")
+
+				Msg( sql.LastError( result ) .. "\n" )
+
+			end	
+
+		end
+
+		end
+
+	end
+
+) This checks to see if the tables are there in a DB file
+
+(
+
+
+`function new_player( SteamID, ply )`
+
+ 
+
+		`steamID = SteamID`
+
+		`sql.Query( "INSERT INTO player_info (`unique_id`, `kills`)VALUES ('"..steamID.."', '0')" )`
+
+		`result = sql.Query( "SELECT unique_id, kills FROM player_info WHERE unique_id = '"..steamID.."'" )`
+
+		`if (result) then`
+
+ 
+
+		`else`
+
+			`Msg("Something went wrong with creating a players info !\n")`
+
+		`end`
+
+`end`
+
+)
