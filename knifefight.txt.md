@@ -1,0 +1,1 @@
+This is used for telling GMOD what console commands to add and what prefix maps should use.
