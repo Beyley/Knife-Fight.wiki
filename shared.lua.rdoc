@@ -1,6 +1,0 @@
-This will be an explanation of each piece of code in the file shared.lua
-
-(({GM.Name = "Knife Fight"}))
-(({GM.Author = "Ep1c_M1n10n"}))
-(({GM.Email = "ep1cm1n10n123@gmail.com"}))
-(({GM.Website = "ep1cm1n10n.ddns.net"}))
