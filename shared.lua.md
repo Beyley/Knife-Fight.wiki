@@ -166,3 +166,41 @@ function tables_exist()
 `end`
 
 )
+
+(
+
+
+`function player_exists( ply )`
+
+ 
+
+	`steamID = ply:GetNWString("SteamID")`
+
+ 
+
+	`result = sql.Query("SELECT unique_id, kills FROM player_info WHERE unique_id = '"..steamID.."'")`
+
+	`if (result) then`
+
+			`sql_value_stats( ply ) // retrieve the stats`
+
+	`else`
+
+		`new_player( steamID, ply ) // Create a new player `
+
+	`end`
+
+`end`
+
+) This collects the data of an existing player in a DB file
+
+(
+
+
+`function Initialize()`
+
+	`tables_exist()`
+
+`end`
+
+) Runs the table check when the gamemode initalizes
