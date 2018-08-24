@@ -1,0 +1,1 @@
+init.lua is not really used by me and my code. I only use it for starting up and adding the lua files. You could use this if you want code to be separate to the shared.lua. Same with cl_init.lua but I actually use it, mainly for the hud and text elements.
